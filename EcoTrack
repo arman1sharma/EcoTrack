@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoTrack | Smart Waste Management</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+    body { background: #f5f9f6; color: #222; }
+    header { background: #2e7d32; color: white; padding: 1rem 2rem; text-align: center; }
+    nav { background: #43a047; display: flex; justify-content: space-around; padding: 0.5rem; }
+    nav a { color: white; text-decoration: none; font-weight: 500; }
+    nav a:hover { text-decoration: underline; }
+    main { padding: 1.5rem; }
+    section { display: none; animation: fade 0.5s ease-in-out; }
+    section.active { display: block; }
+    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+    .card { background: white; padding: 1rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin: 1rem 0; }
+    h2 { color: #2e7d32; margin-bottom: 0.5rem; }
+    ul { margin-left: 1.5rem; }
+    button { background: #2e7d32; color: white; border: none; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; }
+    button:hover { background: #1b5e20; }
+    form { display: flex; flex-direction: column; gap: 0.5rem; max-width: 400px; }
+    input, textarea, select { padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc; }
+    .points { font-size: 2rem; color: #2e7d32; font-weight: bold; }
+    footer { text-align: center; padding: 1rem; background: #2e7d32; color: white; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌱 EcoTrack</h1>
+    <p>Smart Waste Management & Awareness Platform</p>
+  </header>
+
+  <nav>
+    <a href="#" onclick="showSection('home')">Home</a>
+    <a href="#" onclick="showSection('guide')">Waste Guide</a>
+    <a href="#" onclick="showSection('schedule')">Schedule</a>
+    <a href="#" onclick="showSection('report')">Report Waste</a>
+    <a href="#" onclick="showSection('points')">Eco Points</a>
+  </nav>
+
+  <main>
+    <section id="home" class="active">
+      <div class="card">
+        <h2>Welcome to EcoTrack!</h2>
+        <p>EcoTrack helps communities manage waste responsibly through awareness, schedules, and reward-based participation.</p>
+        <p>💡 Daily Tip: Separate dry and wet waste at home using labeled bins.</p>
+        <p> EcoTrack is a digital platform or IoT-based solution designed to monitor, analyze, and reduce environmental impact.</p>
+        <p>It helps individuals, businesses, or cities track waste, energy usage, carbon emissions, and sustainability performance in real time</p>
+        
+      </div>
+      <div class="card"> 
+        <h3>About ecotrack</h3>
+         
+        <p>1.REAL TIME DATA COLLECTION :- </p>
+        <p> ->Uses sensors and smart meters to collect data on waste levels, air quality, water usage, and energy consumption </p>
+        <p> 2.CARBON FOOTPRINT TRACKING :- </p>
+        <p> ->Calculates how much CO₂ an organization or household emits and suggests reduction strategies.</p>
+        <p> 3.WASTE TRACKING -:</p>
+        <p> -> Works alongside Smart Waste Management Systems to monitor bins, recycling rates, and landfill diversion</p>
+        <p> 4.CHATBOT</p>
+        <p> -> </p>
+    </div>
+    </section>
+ 
+    <section id="guide">
+      <h2>♻ Waste Segregation Guide</h2>
+      <div class="card">
+        <h3>Dry Waste</h3>
+        <ul>
+          <li>Paper, plastic, metal, glass</li>
+          <li>Keep clean and dry before disposal</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Wet Waste</h3>
+        <ul>
+          <li>Food leftovers, fruit peels, vegetables</li>
+          <li>Can be composted at home</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>E-Waste</h3>
+        <ul>
+          <li>Batteries, chargers, old electronics</li>
+          <li>Dispose through authorized recycling centers</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="schedule">
+      <h2>🗓 Collection Schedule</h2>
+      <div class="card">
+        <table border="1" cellpadding="8" style="width:100%; border-collapse:collapse; text-align:center;">
+          <tr style="background:#e8f5e9;"><th>Day</th><th>Type of Waste</th><th>Time</th></tr>
+          <tr><td>Monday</td><td>Dry Waste</td><td>8:00 AM</td></tr>
+          <tr><td>Tuesday</td><td>Wet Waste</td><td>8:00 AM</td></tr>
+          <tr><td>Wednesday</td><td>E-Waste</td><td>9:00 AM</td></tr>
+          <tr><td>Thursday</td><td>Dry Waste</td><td>8:00 AM</td></tr>
+          <tr><td>Friday</td><td>Wet Waste</td><td>8:00 AM</td></tr>
+          <tr><td>Saturday</td><td>General Collection</td><td>9:00 AM</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="report">
+      <h2>🚮 Report Uncollected Waste</h2>
+      <div class="card">
+        <form id="reportForm">
+          <input type="text" id="name" placeholder="Your Name" required />
+          <input type="text" id="location" placeholder="Location / Area" required />
+          <textarea id="issue" placeholder="Describe the issue..." required></textarea>
+          <button type="submit">Submit Report</button>
+        </form>
+        <p id="reportMsg" style="color:green; margin-top:1rem; display:none;">✅ Report submitted successfully!</p>
+      </div>
+    </section>
+
+    <section id="points">
+      <h2>🏆 Eco Points Tracker</h2>
+      <div class="card" style="text-align:center;">
+        <p>Your current Eco Points:</p>
+        <p class="points" id="ecoPoints">120</p>
+        <button onclick="earnPoints()">Earn 10 Points</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 EcoTrack | Innov8 Bid‑2‑Code Prototype</p>
+  </footer>
+
+  <script>
+    function showSection(id) {
+      document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    document.getElementById('reportForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('reportMsg').style.display = 'block';
+      e.target.reset();
+    });
+
+    function earnPoints() {
+      let points = parseInt(document.getElementById('ecoPoints').textContent);
+      points += 10;
+      document.getElementById('ecoPoints').textContent = points;
+      alert('You earned 10 Eco Points!');
+    }
+  </script>
+</body>
+<!-- Chatbot Widget -->
+<div id="chatbot">
+  <div id="chat-header">🤖 EcoBot - Ask Me Anything!</div>
+  <div id="chat-body"></div>
+  <input type="text" id="chat-input" placeholder="Type your question..." />
+</div>
+
+<style>
+#chatbot {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 300px;
+  background: white;
+  border: 2px solid #2e7d32;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  font-family: 'Segoe UI', sans-serif;
+  z-index: 999;
+}
+#chat-header {
+  background: #2e7d32;
+  color: white;
+  padding: 0.75rem;
+  font-weight: bold;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+#chat-body {
+  max-height: 250px;
+  overflow-y: auto;
+  padding: 0.75rem;
+  font-size: 0.9rem;
+}
+#chat-body div {
+  margin-bottom: 0.5rem;
+}
+#chat-body .user { text-align: right; color: #2e7d32; }
+#chat-body .bot { text-align: left; color: #333; }
+#chat-input {
+  width: 100%;
+  border: none;
+  border-top: 1px solid #ccc;
+  padding: 0.6rem;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+</style>
+
+<script>
+const chatbot = document.getElementById('chat-body');
+const input = document.getElementById('chat-input');
+
+input.addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') {
+    const userMsg = input.value.trim();
+    if (!userMsg) return;
+    appendMessage('user', userMsg);
+    respondTo(userMsg.toLowerCase());
+    input.value = '';
+  }
+});
+
+function appendMessage(sender, text) {
+  const msg = document.createElement('div');
+  msg.className = sender;
+  msg.textContent = text;
+  chatbot.appendChild(msg);
+  chatbot.scrollTop = chatbot.scrollHeight;
+}
+
+function respondTo(msg) {
+  let response = "Sorry, I didn't understand that. Try asking about waste types, schedules, or eco points.";
+
+  if (msg.includes("dry waste")) response = "Dry waste includes paper, plastic, metal, and glass. Keep it clean and dry before disposal.";
+  else if (msg.includes("wet waste")) response = "Wet waste includes food scraps and peels. You can compost it at home.";
+  else if (msg.includes("e-waste")) response = "E-waste includes electronics, batteries, and chargers. Dispose through authorized centers.";
+  else if (msg.includes("schedule")) response = "Collection happens daily: Dry on Mon/Thu, Wet on Tue/Fri, E-Waste on Wed, General on Sat.";
+  else if (msg.includes("report")) response = "You can report uncollected waste using the form in the Report section.";
+  else if (msg.includes("eco points")) response = "Eco Points are rewards for responsible waste behavior. Earn them by reporting and segregating waste.";
+  else if (msg.includes("recycling")) response = "Recycling helps reduce landfill waste. Separate dry items and send them to recycling centers.";
+  else if (msg.includes("nearest center")) response = "Please check your local municipality website or use Google Maps to find nearby recycling centers.";
+
+  appendMessage('bot', response);
+}
+</script>
+
+</html>
